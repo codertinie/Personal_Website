@@ -1,46 +1,266 @@
-
-import { ArrowDownRight, ArrowUpRight, AtSign, BarChart3, BookOpen, Code2, Github, GraduationCap, Layers3, Mail, Menu, MessageCircle, Mic, Plane, Send, Server, X } from "lucide-react";
-import { AnimatePresence, motion } from "framer-motion";
+import {
+  ArrowDown, ArrowUpRight, AtSign, BarChart3, BookOpen, Code2,
+  Github, GraduationCap, Layers3, Mail, Menu, MessageCircle, Mic,
+  Plane, Send, Server, X
+} from "lucide-react";
 import { useState } from "react";
 
-const links=[["About","#about"],["Work","#work"],["Skills","#skills"],["Experience","#experience"],["Contact","#contact"]];
-const projects=[
- {n:"01",name:"Capital Connect",kind:"Full-stack web application",desc:"A flight-training portal connecting students, instructors and administrators. Includes role-based dashboards, account management, flight schedules and booking workflows.",tags:["React","Ruby on Rails","PostgreSQL","JWT","REST API"],icon:Plane,links:[["Frontend","https://github.com/codertinie/Capital-Connect-Client"],["API","https://github.com/codertinie/Capital-Connect-API"]]},
- {n:"02",name:"AI Exam Generator",kind:"Education technology",desc:"A tool designed to help teachers turn curriculum material into structured exam questions, with authentication, curriculum handling and exam management.",tags:["Django","AI","REST API","Authentication"],icon:BookOpen},
- {n:"03",name:"Inventory & Sales Manager",kind:"Business operations",desc:"A practical system for small businesses to manage products, stock levels and sales, with low-stock alerts and a clear view of business performance.",tags:["React","JavaScript","Dashboard","Analytics"],icon:BarChart3},
- {n:"04",name:"Smart Voice Assistant",kind:"AI experiment",desc:"A lightweight assistant exploring speech recognition, sentiment analysis, simple voice commands and translation features.",tags:["Python","Speech Recognition","TextBlob"],icon:Mic},
- {n:"05",name:"Hand Gesture Control",kind:"Computer vision",desc:"A computer-vision experiment that recognises hand gestures and uses them as inputs for simple interactive controls.",tags:["Python","OpenCV","MediaPipe"],icon:Layers3}
+const navLinks = [["Work", "#work"], ["About", "#about"], ["Skills", "#skills"], ["Experience", "#experience"]];
+
+const projects = [
+  {
+    number: "01",
+    name: "Capital Connect",
+    type: "Full-stack application",
+    description: "A flight-training portal for students, instructors and administrators, with role-based dashboards, account management, flight schedules and booking workflows.",
+    stack: ["React", "Ruby on Rails", "PostgreSQL", "REST API"],
+    icon: Plane,
+    featured: true,
+    links: [
+      ["Frontend", "https://github.com/codertinie/Capital-Connect-Client"],
+      ["API", "https://github.com/codertinie/Capital-Connect-API"]
+    ]
+  },
+  {
+    number: "02",
+    name: "AI Exam Generator",
+    type: "Education technology",
+    description: "A tool to help teachers turn curriculum material into structured exam questions and manage assessments.",
+    stack: ["Django", "AI", "REST API"],
+    icon: BookOpen
+  },
+  {
+    number: "03",
+    name: "Inventory & Sales Manager",
+    type: "Business software",
+    description: "A small-business tool for tracking products, stock levels and sales, with low-stock alerts and performance summaries.",
+    stack: ["React", "JavaScript", "SQL"],
+    icon: BarChart3
+  },
+  {
+    number: "04",
+    name: "Smart Voice Assistant",
+    type: "AI experiment",
+    description: "A lightweight assistant exploring speech recognition, voice commands, sentiment analysis and translation.",
+    stack: ["Python", "Speech recognition", "NLP"],
+    icon: Mic
+  },
+  {
+    number: "05",
+    name: "Hand Gesture Control",
+    type: "Computer vision",
+    description: "An experiment that recognises hand gestures and uses them as inputs for simple interactive controls.",
+    stack: ["Python", "OpenCV", "MediaPipe"],
+    icon: Layers3
+  }
 ];
-const groups=[
- ["FRONTEND","Interfaces people enjoy using",["HTML & CSS","JavaScript","React","Tailwind CSS","Bootstrap"]],
- ["BACKEND","The logic behind the product",["Python","Django","Flask","Ruby on Rails","REST APIs","SQL"]],
- ["DATA & AI","Turning information into insight",["Pandas","NumPy","Matplotlib","Scikit-learn","OpenCV","MediaPipe"]],
- ["TOOLS","From first commit to delivery",["Git & GitHub","VS Code","Postman","Vite","Google Colab"]]
+
+const skillGroups = [
+  ["Frontend", ["HTML & CSS", "JavaScript", "React", "Tailwind CSS", "Bootstrap"]],
+  ["Backend", ["Python", "Django", "Flask", "Ruby on Rails", "REST APIs"]],
+  ["Data & AI", ["Pandas", "NumPy", "Matplotlib", "Scikit-learn", "OpenCV"]],
+  ["Tools", ["Git & GitHub", "SQL", "Postman", "VS Code", "Google Colab"]]
 ];
-const services=[
- [Code2,"Web development","Responsive websites and web applications built around real user needs."],
- [Server,"APIs & integrations","Backend services, authentication, data flows and third-party integrations."],
- [BarChart3,"Dashboards & data","Useful dashboards that make business and learning data easier to understand."],
- [GraduationCap,"Coding mentorship","Patient, practical guidance that helps learners build confidence through projects."]
-];
-function Heading({label,title,desc}){return <div className="editorial-heading"><span className="eyebrow">{label}</span><h2>{title}</h2>{desc&&<p>{desc}</p>}</div>}
-function Header(){
- const [open,setOpen]=useState(false);
- return <header className="site-header"><nav className="nav-shell"><a className="wordmark" href="#home"><span className="wordmark-mark">m.</span>Martin Munyao</a><div className="desktop-nav">{links.map(([name,url])=><a key={name} href={url}>{name}</a>)}</div><a className="nav-cta" href="mailto:munyao25@gmail.com">Let's talk <ArrowUpRight size={15}/></a><button className="mobile-toggle" onClick={()=>setOpen(!open)} aria-label="Toggle navigation">{open?<X/>:<Menu/>}</button></nav><AnimatePresence>{open&&<motion.div className="mobile-nav" initial={{opacity:0,height:0}} animate={{opacity:1,height:"auto"}} exit={{opacity:0,height:0}}>{links.map(([name,url])=><a key={name} href={url} onClick={()=>setOpen(false)}>{name}</a>)}</motion.div>}</AnimatePresence></header>;
+
+function Header() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  return (
+    <header className="site-header">
+      <nav className="nav container">
+        <a className="brand" href="#home"><span className="brand-mark">m.</span> Martin Munyao</a>
+        <div className="nav-links">
+          {navLinks.map(([label, href]) => <a key={label} href={href}>{label}</a>)}
+        </div>
+        <a className="nav-contact" href="#contact">Let's talk <ArrowUpRight size={15} /></a>
+        <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">
+          {menuOpen ? <X /> : <Menu />}
+        </button>
+      </nav>
+      {menuOpen && <div className="mobile-menu">
+        {navLinks.map(([label, href]) => <a key={label} href={href} onClick={() => setMenuOpen(false)}>{label}</a>)}
+        <a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
+      </div>}
+    </header>
+  );
 }
-function Hero(){
- return <section className="hero section-wrap" id="home"><div className="hero-copy"><div className="availability"><span/> OPEN TO INTERESTING OPPORTUNITIES</div><p className="hero-kicker">SOFTWARE ENGINEER · KENYA</p><motion.h1 initial={{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{duration:.6}}>Thoughtful code.<br/><em>Useful</em> things.</motion.h1><p className="hero-lede">I'm Martin — a software engineer and coding educator who enjoys turning complicated ideas into simple, useful digital experiences.</p><div className="hero-actions"><a className="button button-dark" href="#work">Explore my work <ArrowDownRight size={17}/></a><a className="text-link" href="mailto:munyao25@gmail.com">Get in touch <ArrowUpRight size={16}/></a></div><div className="hero-meta"><span><Code2 size={15}/> Web development</span><span><BookOpen size={15}/> Teaching</span><span><BarChart3 size={15}/> AI & data</span></div></div>
- <motion.div className="hero-art" initial={{opacity:0,scale:.96,rotate:1.5}} animate={{opacity:1,scale:1,rotate:0}} transition={{duration:.7,delay:.12}}><div className="art-paper"><div className="art-topline"><span>FIELD NOTES / 001</span><span>NAIROBI, KE</span></div><div className="art-illustration"><div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="sun-disc"/><div className="shape shape-one"/><div className="shape shape-two"/><div className="shape shape-three"/><div className="art-scribble">make it<br/>matter<span>.</span></div><div className="art-cross cross-one">+</div><div className="art-cross cross-two">+</div></div><div className="art-caption"><span>CURIOUS BY NATURE</span><span>BUILT WITH INTENTION</span></div></div><div className="floating-note"><span className="note-dot"/> Currently building<br/><strong>things that solve problems.</strong></div><span className="hero-side-note">DESIGN · BUILD · LEARN · REPEAT</span></motion.div><a className="scroll-cue" href="#about"><span/> SCROLL TO EXPLORE</a></section>;
+
+function Hero() {
+  return (
+    <section className="hero container" id="home">
+      <div className="hero-main">
+        <p className="eyebrow"><span className="status-dot" /> SOFTWARE ENGINEER · NAIROBI, KENYA</p>
+        <h1>I build useful things<br />with <em>thoughtful code.</em></h1>
+        <p className="hero-description">
+          I'm Martin, a software engineer and coding educator. I enjoy turning
+          complex ideas into clear, practical digital experiences.
+        </p>
+        <div className="hero-buttons">
+          <a className="button button-primary" href="#work">View selected work <ArrowDown size={16} /></a>
+          <a className="button button-text" href="#contact">Get in touch <ArrowUpRight size={16} /></a>
+        </div>
+        <div className="hero-meta">
+          <span><Code2 size={16} /> Web development</span>
+          <span><BookOpen size={16} /> Coding education</span>
+          <span><BarChart3 size={16} /> AI & data</span>
+        </div>
+      </div>
+      <div className="hero-aside" aria-label="Portfolio introduction">
+        <div className="hero-card">
+          <div className="hero-card-top"><span>IN A NUTSHELL</span><span>001 / 003</span></div>
+          <div className="hero-monogram">M<span>.</span></div>
+          <div className="hero-card-bottom">
+            <strong>Curious by nature.</strong>
+            <span>Building with purpose, learning as I go.</span>
+          </div>
+        </div>
+        <p className="hero-note">A little engineering.<br />A little creativity.<br />A lot of curiosity.</p>
+      </div>
+      <a className="scroll-link" href="#work">SCROLL TO EXPLORE <span>↓</span></a>
+    </section>
+  );
 }
-function About(){return <section className="section-wrap about-section" id="about"><div className="about-stamp">A LITTLE<br/>ABOUT ME <span>↘</span></div><div><Heading label="01 / THE PERSON" title={<>I like making technology<br/>feel a little more <em>human.</em></>} desc="My work sits at the intersection of software, learning and problem-solving. I enjoy building tools that make everyday tasks easier — and helping other people understand how those tools work."/><div className="about-details"><div><span>BASED IN</span><strong>Nairobi, Kenya</strong></div><div><span>FOCUS</span><strong>Software · AI · Education</strong></div><div><span>APPROACH</span><strong>Curious, practical, collaborative</strong></div></div></div></section>}
-function ProjectCard({project,index}){
- const Icon=project.icon;
- return <motion.article className={"project-card"+(index===0?" project-featured":"")} whileHover={{y:-5}} transition={{duration:.2}}><div className={"project-art art-"+index}><span className="project-number">{project.n}</span>{index===0?<div className="mini-dashboard"><div className="mini-top"><i/><i/><i/><b>CAPITAL CONNECT</b></div><div className="mini-body"><aside><i/><i/><i/><i/></aside><div className="mini-main"><strong>Flight operations</strong><div className="mini-stats"><span><small>ACCOUNT TYPE</small><b>STUDENT</b></span><span><small>ACCOUNT TYPE</small><b>STAFF</b></span></div><div className="mini-route">JKIA <i/> WILSON</div><div className="mini-bars"><i/><i/><i/></div></div></div></div>:<div className="project-symbol"><Icon size={36} strokeWidth={1.4}/><span>PROJECT STUDY / {project.n}</span></div>}</div><div className="project-info"><span className="project-category">{project.kind}</span><h3>{project.name}</h3><p>{project.desc}</p><div className="tag-list">{project.tags.map(tag=><span key={tag}>{tag}</span>)}</div>{project.links&&<div className="project-links">{project.links.map(([label,url])=><a key={label} href={url} target="_blank" rel="noreferrer">{label} repository <ArrowUpRight size={14}/></a>)}</div>}</div></motion.article>;
+
+function SectionTitle({ eyebrow, title, description }) {
+  return <div className="section-title">
+    <p className="eyebrow">{eyebrow}</p>
+    <h2>{title}</h2>
+    {description && <p className="section-description">{description}</p>}
+  </div>;
 }
-function Work(){return <section className="work-section" id="work"><div className="section-wrap"><Heading label="02 / SELECTED WORK" title={<>A few things I've<br/><em>put into the world.</em></>} desc="Different problems, different tools. Each project is a chance to learn something and make something useful."/><div className="projects-grid">{projects.map((project,index)=><ProjectCard key={project.n} project={project} index={index}/>)}</div><div className="work-footnote"><span>MORE EXPERIMENTS ARE ALWAYS IN PROGRESS</span><a href="https://github.com/codertinie" target="_blank" rel="noreferrer">See GitHub <ArrowUpRight size={15}/></a></div></div></section>}
-function Skills(){return <section className="section-wrap skills-section" id="skills"><Heading label="03 / THE TOOLKIT" title={<>Tools are only useful<br/>when you know <em>what to make.</em></>} desc="I work across the stack, choosing the tools that suit the problem rather than forcing every idea into the same shape."/><div className="skills-grid">{groups.map((group,index)=><article className="skill-group" key={group[0]}><div className="skill-top"><span>{group[0]}</span><span>0{index+1}</span></div><h3>{group[1]}</h3><div className="skill-tags">{group[2].map(skill=><span key={skill}>{skill}</span>)}</div></article>)}</div></section>}
-function Experience(){return <section className="experience-section" id="experience"><div className="section-wrap experience-grid"><div><Heading label="04 / EXPERIENCE & LEARNING" title={<>Always learning.<br/><em>Always building.</em>}/><p className="experience-intro">A mix of formal study, hands-on engineering and helping the next generation of builders find their feet.</p></div><div className="timeline"><article><span>2025</span><div><h3>Master's in Computer Science</h3><p>University of Nairobi</p></div><GraduationCap/></article><article><span>2022 — 2023</span><div><h3>Software Engineering</h3><p>Moringa School · Certificate</p></div><Code2/></article><article><span>2014 — 2020</span><div><h3>BSc Computer Science</h3><p>University of Nairobi</p></div><BookOpen/></article><article><span>TEACHING</span><div><h3>Coding Instructor</h3><p>Live online programming lessons for young learners, with a focus on Python, JavaScript and problem-solving.</p></div><MessageCircle/></article></div></div></section>}
-function Services(){return <section className="section-wrap services-section"><Heading label="05 / WHAT I CAN HELP WITH" title={<>Good work starts<br/>with a <em>good conversation.</em></>} desc="Whether you're starting from scratch or improving something that already exists, here's where I can be useful."/><div className="services-grid">{services.map(([Icon,title,text],index)=><article key={title}><span>0{index+1}</span><Icon size={23}/><h3>{title}</h3><p>{text}</p></article>)}</div></section>}
-function Contact(){const [sent,setSent]=useState(false);const submit=(e)=>{e.preventDefault();const d=new FormData(e.currentTarget);const subject=encodeURIComponent(d.get("subject")||"Portfolio enquiry");const body=encodeURIComponent("Hi Martin,\n\n"+d.get("message")+"\n\nFrom: "+d.get("name")+" ("+d.get("email")+")");window.location.href="mailto:munyao25@gmail.com?subject="+subject+"&body="+body;setSent(true)};return <section className="contact-section" id="contact"><div className="section-wrap contact-grid"><div><Heading dark label="06 / YOUR TURN" title={<>Have a good idea?<br/><em>Let's make it real.</em></>} desc="I'm always happy to talk about thoughtful projects, useful technology, teaching and opportunities to collaborate."/><a className="contact-email" href="mailto:munyao25@gmail.com">munyao25@gmail.com <ArrowUpRight size={19}/></a><div className="contact-socials"><a href="https://github.com/codertinie" target="_blank" rel="noreferrer"><Github size={17}/> GitHub</a><a href="mailto:munyao25@gmail.com"><AtSign size={17}/> Email</a></div></div><form className="contact-form" onSubmit={submit}><label>Your name<input name="name" placeholder="How should I call you?" required/></label><label>Email address<input name="email" type="email" placeholder="you@example.com" required/></label><label>What are you thinking about?<input name="subject" placeholder="A project, an idea, a question..."/></label><label>Your message<textarea name="message" rows="4" placeholder="Tell me a little about it..." required/></label><button className="button button-paper" type="submit">{sent?"Open your email app":"Send a message"} <Send size={16}/></button><p className="form-note">This opens your email app with the message ready to send.</p></form></div></section>}
-function Footer(){return <footer className="site-footer"><div className="section-wrap footer-inner"><a className="wordmark" href="#home"><span className="wordmark-mark">m.</span>Martin Munyao</a><span>Made with care in Kenya · © {new Date().getFullYear()}</span><a href="#home">Back to top ↑</a></div></footer>}
-export default function App(){return <><Header/><main><Hero/><About/><Work/><Skills/><Experience/><Services/><Contact/></main><Footer/></>}
+
+function ProjectCard({ project }) {
+  const Icon = project.icon;
+  return (
+    <article className={`project-card ${project.featured ? "project-featured" : ""}`}>
+      <div className={`project-visual visual-${project.number}`}>
+        <span className="project-number">{project.number}</span>
+        <div className="project-icon"><Icon size={project.featured ? 42 : 34} strokeWidth={1.5} /></div>
+        {project.featured && <div className="project-visual-label">FLIGHT TRAINING PLATFORM</div>}
+      </div>
+      <div className="project-content">
+        <p className="project-type">{project.type}</p>
+        <h3>{project.name}</h3>
+        <p className="project-description">{project.description}</p>
+        <div className="tag-list">{project.stack.map(item => <span key={item}>{item}</span>)}</div>
+        {project.links && <div className="project-links">
+          {project.links.map(([label, url]) => <a key={label} href={url} target="_blank" rel="noreferrer">{label} repository <ArrowUpRight size={14} /></a>)}
+        </div>}
+      </div>
+    </article>
+  );
+}
+
+function Work() {
+  return (
+    <section className="section section-muted" id="work">
+      <div className="container">
+        <SectionTitle eyebrow="01 / SELECTED WORK" title={<>A selection of things<br />I've <em>worked on.</em></>} description="A few projects across web development, education and experimentation." />
+        <div className="projects-grid">{projects.map(project => <ProjectCard key={project.number} project={project} />)}</div>
+        <a className="all-work-link" href="https://github.com/codertinie" target="_blank" rel="noreferrer">More on GitHub <ArrowUpRight size={15} /></a>
+      </div>
+    </section>
+  );
+}
+
+function About() {
+  return (
+    <section className="section container" id="about">
+      <div className="about-layout">
+        <SectionTitle eyebrow="02 / ABOUT" title={<>Technology should<br />feel <em>human.</em></>} />
+        <div className="about-copy">
+          <p className="about-lead">I care about the problem behind the code.</p>
+          <p>My work brings together software engineering, education and a practical approach to problem-solving. I enjoy building tools that make everyday tasks easier, and helping other people understand how technology works.</p>
+          <p>Whether I'm working on an application or teaching a new concept, I value clarity, usefulness and steady improvement.</p>
+          <div className="about-facts">
+            <div><span>BASED IN</span><strong>Nairobi, Kenya</strong></div>
+            <div><span>INTERESTS</span><strong>Software · AI · Education</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Skills() {
+  return (
+    <section className="section section-muted" id="skills">
+      <div className="container">
+        <SectionTitle eyebrow="03 / SKILLS" title={<>A practical <em>toolkit.</em></>} description="The technologies I use to explore ideas and build working products." />
+        <div className="skills-grid">
+          {skillGroups.map(([name, items], index) => <article className="skill-card" key={name}>
+            <div className="skill-card-heading"><span>0{index + 1}</span><h3>{name}</h3></div>
+            <div className="skill-tags">{items.map(item => <span key={item}>{item}</span>)}</div>
+          </article>)}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Experience() {
+  const entries = [
+    ["2025", "Master's in Computer Science", "University of Nairobi"],
+    ["2022 — 2023", "Software Engineering Certificate", "Moringa School"],
+    ["2014 — 2020", "BSc Computer Science", "University of Nairobi"],
+    ["TEACHING", "Coding Instructor", "Live online lessons in Python, JavaScript and problem-solving."]
+  ];
+  return (
+    <section className="section container" id="experience">
+      <div className="experience-layout">
+        <SectionTitle eyebrow="04 / EXPERIENCE & LEARNING" title={<>Learning is part<br />of the <em>work.</em></>} description="A foundation in computer science, hands-on software training and experience helping young learners build confidence with code." />
+        <div className="timeline">
+          {entries.map(([date, title, detail]) => <article className="timeline-entry" key={title}>
+            <span className="timeline-date">{date}</span>
+            <div><h3>{title}</h3><p>{detail}</p></div>
+          </article>)}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Contact() {
+  const [opened, setOpened] = useState(false);
+  function handleSubmit(event) {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const subject = encodeURIComponent(data.get("subject") || "Portfolio enquiry");
+    const body = encodeURIComponent(`Hi Martin,\n\n${data.get("message")}\n\nFrom: ${data.get("name")} (${data.get("email")})`);
+    window.location.href = `mailto:munyao25@gmail.com?subject=${subject}&body=${body}`;
+    setOpened(true);
+  }
+  return (
+    <section className="contact-section" id="contact">
+      <div className="container contact-layout">
+        <div>
+          <SectionTitle eyebrow="05 / CONTACT" title={<>Have something<br /><em>in mind?</em></>} description="Have a project, an idea or an opportunity to discuss? I'd be glad to hear from you." />
+          <a className="contact-email" href="mailto:munyao25@gmail.com">munyao25@gmail.com <ArrowUpRight size={18} /></a>
+          <div className="social-links">
+            <a href="https://github.com/codertinie" target="_blank" rel="noreferrer"><Github size={16} /> GitHub</a>
+            <a href="mailto:munyao25@gmail.com"><Mail size={16} /> Email</a>
+          </div>
+        </div>
+        <form className="contact-form" onSubmit={handleSubmit}>
+          <label>Name<input name="name" placeholder="Your name" required /></label>
+          <label>Email<input name="email" type="email" placeholder="you@example.com" required /></label>
+          <label>Subject<input name="subject" placeholder="What would you like to discuss?" /></label>
+          <label>Message<textarea name="message" rows="4" placeholder="Write your message..." required /></label>
+          <button className="button button-light" type="submit">{opened ? "Open your email app" : "Prepare email"} <Send size={15} /></button>
+          <p className="form-hint">Your email app will open with the message filled in.</p>
+        </form>
+      </div>
+    </section>
+  );
+}
+
+function Footer() {
+  return <footer className="footer"><div className="container footer-inner">
+    <a className="brand" href="#home"><span className="brand-mark">m.</span> Martin Munyao</a>
+    <span>Designed and built with care · Kenya</span>
+    <a href="#home">Back to top ↑</a>
+  </div></footer>;
+}
+
+export default function App() {
+  return <><Header /><main><Hero /><Work /><About /><Skills /><Experience /><Contact /></main><Footer /></>;
+}
