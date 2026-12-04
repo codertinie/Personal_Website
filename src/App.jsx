@@ -1,7 +1,6 @@
 import {
-  ArrowDown, ArrowUpRight, AtSign, BarChart3, BookOpen, Code2,
-  Github, GraduationCap, Layers3, Mail, Menu, MessageCircle, Mic,
-  Plane, Send, Server, X
+  ArrowDown, ArrowUpRight, BarChart3, BookOpen, Code2, Layers3,
+  Mail, Menu, Mic, Plane, Send, X
 } from "lucide-react";
 import { useState } from "react";
 
@@ -236,7 +235,7 @@ function Contact() {
           <SectionTitle eyebrow="05 / CONTACT" title={<>Have something<br /><em>in mind?</em></>} description="Have a project, an idea or an opportunity to discuss? I'd be glad to hear from you." />
           <a className="contact-email" href="mailto:munyao25@gmail.com">munyao25@gmail.com <ArrowUpRight size={18} /></a>
           <div className="social-links">
-            <a href="https://github.com/codertinie" target="_blank" rel="noreferrer"><Github size={16} /> GitHub</a>
+            <a href="https://github.com/codertinie" target="_blank" rel="noreferrer"><Code2 size={16} /> GitHub</a>
             <a href="mailto:munyao25@gmail.com"><Mail size={16} /> Email</a>
           </div>
         </div>
