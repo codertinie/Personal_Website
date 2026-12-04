@@ -23,6 +23,7 @@ import {
   MessageCircle,
   Mic,
   Network,
+  Plane,
   Quote,
   Rocket,
   Send,
@@ -58,6 +59,17 @@ const skillGroups = [
 ];
 
 const projects = [
+  {
+    title: "Capital Connect",
+    status: "Full-Stack Platform",
+    type: "flight",
+    description:
+      "A flight-training management portal connecting students, instructors, and administrators. It brings together role-based dashboards, account management, flight scheduling, booking workflows, and profile management through a React frontend and a Rails API.",
+    tags: ["React 18", "Ruby on Rails", "PostgreSQL", "JWT", "REST API", "Material UI"],
+    icon: Plane,
+    clientRepo: "https://github.com/codertinie/Capital-Connect-Client",
+    apiRepo: "https://github.com/codertinie/Capital-Connect-API",
+  },
   {
     title: "AI Exam Generator",
     status: "Featured AI",
@@ -442,6 +454,33 @@ function Skills() {
 }
 
 function ProjectMockup({ type, icon: Icon }) {
+  if (type === "flight") {
+    return (
+      <div className="mockup-panel">
+        <div className="mb-4 flex items-center justify-between">
+          <span className="mockup-tab">Flight Operations</span>
+          <Plane size={18} className="text-cyan-200" />
+        </div>
+        <div className="grid grid-cols-2 gap-2">
+          {[
+            ["Students", "124"],
+            ["Instructors", "18"],
+            ["Bookings", "36"],
+            ["Schedules", "12"],
+          ].map(([label, value]) => (
+            <div key={label} className="rounded-lg border border-white/8 bg-white/8 p-3">
+              <p className="text-[10px] font-bold text-slate-400">{label}</p>
+              <p className="mt-1 text-xl font-black text-cyan-100">{value}</p>
+            </div>
+          ))}
+        </div>
+        <div className="mt-3 flex items-center justify-between rounded-lg border border-emerald-300/15 bg-emerald-300/8 px-3 py-2">
+          <span className="text-[10px] font-bold text-emerald-100">Role-based access</span>
+          <span className="text-[10px] font-black text-emerald-200">STUDENT · INSTRUCTOR · ADMIN</span>
+        </div>
+      </div>
+    );
+  }
   if (type === "exam") {
     return (
       <div className="mockup-panel">
@@ -528,13 +567,26 @@ function ProjectCard({ project }) {
           <span key={tag} className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-xs font-bold text-cyan-100">{tag}</span>
         ))}
       </div>
-      <div className="mt-6 flex gap-3">
-        <a href="#contact" className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-black text-[#050816] transition hover:bg-cyan-200">
-          View Project <ExternalLink size={16} />
-        </a>
-        <a href="#contact" className="grid h-11 w-12 place-items-center rounded-xl border border-white/15 bg-white/5 text-white transition hover:border-cyan-300/60 hover:text-cyan-200" aria-label={`${project.title} GitHub`}>
-          <GitBranch size={18} />
-        </a>
+      <div className="mt-6 flex flex-wrap gap-3">
+        {project.clientRepo ? (
+          <>
+            <a href={project.clientRepo} target="_blank" rel="noreferrer" className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-black text-[#050816] transition hover:bg-cyan-200">
+              Client Code <ExternalLink size={16} />
+            </a>
+            <a href={project.apiRepo} target="_blank" rel="noreferrer" className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-black text-white transition hover:border-cyan-300/60 hover:text-cyan-200">
+              API Code <GitBranch size={16} />
+            </a>
+          </>
+        ) : (
+          <>
+            <a href="#contact" className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-black text-[#050816] transition hover:bg-cyan-200">
+              View Project <ExternalLink size={16} />
+            </a>
+            <a href="#contact" className="grid h-11 w-12 place-items-center rounded-xl border border-white/15 bg-white/5 text-white transition hover:border-cyan-300/60 hover:text-cyan-200" aria-label={`${project.title} GitHub`}>
+              <GitBranch size={18} />
+            </a>
+          </>
+        )}
       </div>
     </motion.article>
   );
